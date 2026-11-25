@@ -1,0 +1,32 @@
+{
+  "source_repo": "Lightricks/ltx-video-distilled",
+  "source_revision": "8a42e93469c66b62d794b83a4233f5fc8439e2b5",
+  "model_repo": "Lightricks/LTX-Video",
+  "model_revision": "8984fa25007f376c1a299016d0957a37a2f797bb",
+  "pipeline_type": "multi-scale",
+  "checkpoint_path": "ltxv-13b-0.9.8-distilled.safetensors",
+  "downscale_factor": 0.6666666,
+  "spatial_upscaler_model_path": "ltxv-spatial-upscaler-0.9.8.safetensors",
+  "stg_mode": "attention_values",
+  "decode_timestep": 0.05,
+  "decode_noise_scale": 0.025,
+  "text_encoder_model_name_or_path": "PixArt-alpha/PixArt-XL-2-1024-MS",
+  "precision": "bfloat16",
+  "sampler": "from_checkpoint",
+  "stochastic_sampling": false,
+  "first_pass": {
+    "timesteps": [1.0, 0.9937, 0.9875, 0.9812, 0.975, 0.9094, 0.725],
+    "guidance_scale": 1,
+    "stg_scale": 0,
+    "rescaling_scale": 1,
+    "skip_block_list": [42]
+  },
+  "second_pass": {
+    "timesteps": [0.9094, 0.725, 0.4219],
+    "guidance_scale": 1,
+    "stg_scale": 0,
+    "rescaling_scale": 1,
+    "skip_block_list": [42],
+    "tone_map_compression_ratio": 0.6
+  }
+}

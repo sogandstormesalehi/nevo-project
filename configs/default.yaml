@@ -1,0 +1,49 @@
+# NEvo default settings (identical to the defaults in nevo/config.py).
+# Copy this file, edit it and pass it with --config; or override single keys with
+#   --set section.key=value   (e.g. --set video.height=256 --set video.width=256)
+
+search:                        # genetic search, run once per stage
+  image_evals: 400
+  video_evals: 200
+  population_size: 20
+  elite_frac: 0.3
+  crossover_rate: 0.5          # probability that a child mixes two parents gene-by-gene
+  mutation_rate: 0.2           # per-gene resampling probability
+  constrained: true            # true = ROI-specific categories (paper Figs. 3-4); false = general space (all categories)
+
+image:                         # stage 1: text-to-image (any Diffusers pipeline)
+  model: stabilityai/sdxl-turbo
+  num_inference_steps: null    # null = model preset (SDXL-Turbo: 1 step, CFG 0, 512 px)
+  guidance_scale: null
+  height: null
+  width: null
+  batch_size: 16
+
+video:                         # stage 2: LTX-Video 0.9.8 13B distilled, image-to-video
+  height: 512
+  width: 512
+  duration_s: 2.0
+  fps: 24
+  image_cond_noise_scale: 0.15
+  negative_prompt: "worst quality, inconsistent motion, blurry, jittery, distorted"
+
+scorer:                        # brain encoder and its input format
+  encoder: epfl-neuroai/vjepa2-encoder-basic
+  revision: 444c577936280d587b5023a27838d00bfff66a43   # null = latest
+  num_frames: 24               # frames passed to the encoder (12 fps over 2 s)
+  size: 224
+  antialias: false
+  batch_size: 16
+  filter_invalid: false        # true: dark/flat clips get invalid_score
+  invalid_score: -10.0
+
+canonical:                     # fixed-format re-encoding before scoring
+  enabled: true
+  size: 256
+  fps: 24
+  duration_s: 2.0
+  crf: 18
+  preset: medium
+
+runtime:                       # resource handling; does not change results
+  offload_idle_generator: true # keep only the current stage's generator on the GPU

@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+results/
+/heldout_encoders/
+/release/
+.DS_Store
+/data/

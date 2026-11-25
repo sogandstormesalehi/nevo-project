@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nevo"
+version = "1.0.0"
+description = "NEvo: neural-guided evolutionary video synthesis for dynamic visual selectivity"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "torch", "torchvision", "numpy", "pillow", "av",
+    "diffusers>=0.32", "transformers", "huggingface_hub", "accelerate",
+    # native LTX-Video source
+    "einops", "imageio", "opencv-python-headless", "pyyaml", "safetensors", "sentencepiece", "timm",
+]
+
+[project.optional-dependencies]
+experiments = ["scipy", "scikit-learn", "open-clip-torch"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["nevo*"]
+
+[tool.setuptools.package-data]
+"nevo" = ["data/*.npz", "data/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
