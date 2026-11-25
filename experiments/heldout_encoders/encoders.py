@@ -7,7 +7,7 @@ McMahon social-interaction fMRI data (variant ``pls_mcmahon_r16m32_s224f36``):
 * ``internvideo2`` InternVideo2-1B stage-2 vision encoder (Wang et al., 2024)
 
 Each encoder is a directory containing ``config.json``, the readout checkpoint
-``<variant>.pth`` and the backbone weights. They are read from ``<repo>/heldout_encoders/``
+``<variant>.pth`` and the backbone weights. They are read from ``heldout_encoders/`` in the repository root
 (where ``fetch_release.py`` installs them); set ``NEVO_HELDOUT_ENCODERS`` or pass ``root=`` to
 use another folder that holds ``s3d/`` and ``internvideo2/``.
 

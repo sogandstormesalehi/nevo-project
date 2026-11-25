@@ -156,7 +156,7 @@ def main() -> None:
         s = sub.add_parser(cmd)
         s.add_argument("--manifest", type=Path, required=True, help="manifest.json from the release")
         s.add_argument("--root", type=Path, default=os.environ.get("NEVO_HELDOUT_ENCODERS", DEFAULT_ROOT),
-                       help="install folder (default: $NEVO_HELDOUT_ENCODERS, else <repo>/heldout_encoders)")
+                       help="install folder (default: $NEVO_HELDOUT_ENCODERS, else heldout_encoders/ in the repository root)")
         s.add_argument("--models", nargs="+", default=list(HELDOUT_MODELS))
         if cmd == "install":
             src = s.add_mutually_exclusive_group(required=True)

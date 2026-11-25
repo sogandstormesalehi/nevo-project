@@ -80,7 +80,7 @@ def roi_means(scorer: EncoderScorer, videos: list, rois: list[str]) -> list[dict
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--encoder", required=True, choices=["vjepa2", "s3d", "internvideo2"])
-    p.add_argument("--encoder-root", default=None, help="held-out encoder folder (default: $NEVO_HELDOUT_ENCODERS, else <repo>/heldout_encoders)")
+    p.add_argument("--encoder-root", default=None, help="held-out encoder folder (default: $NEVO_HELDOUT_ENCODERS, else heldout_encoders/ in the repository root)")
     p.add_argument("--runs", required=True,
                    help="folder with result.json stimuli: --out-dir of scripts/run_nevo.py, "
                         "experiments/run_image_search.py or experiments/braindive/run_*.py")
