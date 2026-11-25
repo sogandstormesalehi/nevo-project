@@ -33,6 +33,9 @@ def main() -> None:
     rows = []
     for f in a.scores:
         d = json.loads(Path(f).read_text())
+        if not isinstance(d, dict) or "stimuli" not in d:     # e.g. a --mit-cache key file
+            print(f"skipping {f}: not a score_stimuli.py output")
+            continue
         for roi in d["rois"]:
             if not d.get("mit"):
                 raise SystemExit(f"{f} was scored without --mit; no reference distribution")
