@@ -8,11 +8,16 @@ version = "1.0.0"
 description = "NEvo: neural-guided evolutionary video synthesis for dynamic visual selectivity"
 readme = "README.md"
 requires-python = ">=3.10"
+# Core packages are pinned to the environment the paper results were produced in, so that a
+# seed reproduces the same prompts and scores. protobuf is needed to read the PixArt T5
+# tokenizer (spiece.model) that LTX-Video's native loader uses.
 dependencies = [
-    "torch", "torchvision", "numpy", "pillow", "av",
-    "diffusers>=0.32", "transformers", "huggingface_hub", "accelerate",
+    "torch==2.7.1", "torchvision==0.22.1", "numpy", "pillow", "av",
+    "diffusers @ git+https://github.com/huggingface/diffusers@8b3c707ebd3ec4881f4190cf42931da07eaf3b65",
+    "transformers==5.15.1", "tokenizers==0.22.2", "huggingface_hub==1.32.0", "accelerate==1.14.0",
     # native LTX-Video source
-    "einops", "imageio", "opencv-python-headless", "pyyaml", "safetensors", "sentencepiece", "timm",
+    "einops", "imageio", "opencv-python-headless", "pyyaml", "safetensors", "sentencepiece==0.2.2", "protobuf",
+    "timm==1.0.31",
 ]
 
 [project.optional-dependencies]
